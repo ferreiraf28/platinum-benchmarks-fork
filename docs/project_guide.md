@@ -371,9 +371,9 @@ submission_group_XX/
 #### 6.3 Step-by-Step Action Items
 - [x] 1. Run full evaluation across all 14 textual datasets.
 - [x] 2. Compile aggregated cross-benchmark tables and figures evaluating zero-shot transfer of thresholds and weights.
-- [ ] 3. Construct `notebook.ipynb` with clear narrative headings, explanations of equations, execution blocks, and rendered charts.
+- [x] 3. Construct `notebook.ipynb` with clear narrative headings, explanations of equations, execution blocks, and rendered charts.
 - [ ] 4. Perform fresh-environment verification ("Run All Cells" in a clean virtual environment).
-- [ ] 5. Verify that no cells require API keys or active internet connection.
+- [x] 5. Verify that no cells require API keys or active internet connection.
 - [ ] 6. Generate presentation figures and summary data for the final slides.
 
 #### 6.4 Verification Tests

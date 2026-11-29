@@ -17,12 +17,7 @@ ou discordou.
 
 Este processo funciona, mas não escala bem. Se tivermos milhares ou milhões de
 perguntas, não é realista pedir a especialistas para verificarem manualmente
-todas as instâncias sinalizadas.
-
-Existe ainda um ponto cego: se todos os modelos derem a mesma resposta, uma
-pergunta problemática pode não ser sinalizada. O nosso projeto não promete
-resolver completamente esse ponto cego; vai medir e reduzir de forma
-controlada o problema principal da escalabilidade.
+todas as instâncias sinalizadas. É esta limitação de **escalabilidade** que o nosso projeto resolve de forma controlada. *(Detetar perguntas onde todos os modelos concordam no mesmo erro fica fora do âmbito deste trabalho como trabalho futuro).*
 
 ## A proposta
 
@@ -186,31 +181,17 @@ O score será alto porque existe unanimidade. Isto é um limite fundamental de
 observar apenas as respostas originais: não conseguimos distinguir consenso
 correto de erro correlacionado sem evidência adicional.
 
-O projeto não promete detetar todas as perguntas erradas. Mede quanto trabalho
-humano pode ser poupado mantendo um risco conhecido e controlado.
+O projeto não promete detetar perguntas onde todos os modelos concordam num erro
+(trabalho futuro). Mede quanto trabalho humano pode ser poupado mantendo um risco
+conhecido e controlado.
 
-## Experimento secundário
+## Generalização Cross-Benchmark (Step 6)
 
-Depois do Arm 1, selecionamos no máximo 20 perguntas aceites automaticamente,
-sobretudo em `DROP`, onde o artigo descreve o *first-event bias*.
-
-O objetivo deste teste não é reavaliar se a pergunta original é boa, mas
-colocar à prova a premissa central do nosso próprio auditor: avaliar se a
-concordância e a semelhança entre modelos constituem um sinal suficiente de
-correção. Quando vários modelos partilham o mesmo viés indutivo, podem convergir
-no mesmo erro com explicações coerentes entre si, criando um consenso falso
-que o score aceitaria indevidamente.
-
-Para expor essa potencial fragilidade, aplicamos uma transformação temporal
-controlada, como trocar “o que aconteceu primeiro?” por “o que aconteceu
-segundo?”, quando a resposta for verificável, e uma transformação placebo, como
-acrescentar uma frase neutra. Medimos a taxa de quebra desse consenso
-(*consensus-break rate*).
-
-As novas perguntas não estão na cache original. Este pequeno stress test requer
-um modelo local leve ou cache adicional. É uma validação de robustez e uma
-análise de ameaças à validade, não a contribuição principal, e não bloqueia a
-conclusão do Arm 1.
+Depois de calibrar o auditor apenas no conjunto núcleo (`gsm8k`, `svamp`, `drop`),
+testamos a transferência *zero-shot* — sem qualquer retreino — para os restantes
+**11 benchmarks textuais** (totalizando 14 benchmarks e 3.062 perguntas em 4 domínios:
+Matemática, Leitura/QA, Lógica Simbólica e Tabelas), além de uma comparação direta
+com a heurística do artigo original.
 
 ## Plano de trabalho
 
@@ -220,19 +201,19 @@ o dataset, parsers e matriz de respostas.
 **Estudante B — auditor:** entropia, score, calibração, risco-cobertura, AURC,
 baselines, gráficos e tabelas.
 
-**Estudante C — análise:** consenso operacional, stress test temporal/placebo,
-falsos negativos e limitações.
+**Estudante C — análise:** redução da fila do paper, generalização cross-benchmark,
+taxonomia de erros e limitações.
 
 Todos participam na revisão de literatura, interpretação e apresentação.
 
 ### Cronograma
 
-- **Semana 1 / Checkpoint 1:** artigo, limitação, literatura curta, cache e
-  primeira tabela; pitch de 3 minutos.
+- **Semana 1 / Checkpoint 1:** artigo, limitação de escalabilidade, literatura curta,
+  cache e primeira tabela; pitch de 3 minutos.
 - **Semana 2 / Checkpoint 2:** score, baselines, resultados preliminares em
   `gsm8k`, `svamp` e `drop`; apresentação de 5 minutos.
-- **Semana 3:** congelar protocolo, resultados finais do Arm 1 e stress test
-  secundário se o ambiente local estiver preparado.
+- **Semana 3:** congelar protocolo, avaliação no conjunto núcleo e generalização
+  cross-benchmark nos 14 benchmarks.
 - **Semana 4:** execução limpa, notebook, README, slides e submissão.
 
 ## Mensagem final

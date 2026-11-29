@@ -354,7 +354,7 @@ Direct out-of-distribution ablation across all five scoring formulations using t
 
 
 * **Single-signal voting heuristics fail out-of-distribution:** Both $S_{\text{maj}}$ (**5.32%** risk) and $S_{\text{ent}}$ (**5.31%** risk) violate the 5% risk ceiling when transferred zero-shot to the 11 unseen benchmarks at their Core-calibrated $\tau_{0.05}$ thresholds. Relying solely on vote counts over-trusts unanimous or near-unanimous errors on unseen data.
-* **Multi-signal fusion regularizes out-of-sample transfer:** All three multi-signal formulations—$S_{\text{comb}}^{\text{baseline}}$ (**4.87%**), $S_{\text{comb}}^{\text{calib}}$ (**4.86%**), and $S_{\text{gate}}$ (**3.50%**) — successfully keep empirical selective risk strictly below 5% while automating **83.9%–90.0%** of the held-out questions. Adding CoT similarity, length stability, and hedging provides crucial protection against brittle vote consensus.
+* **Multi-signal fusion regularizes out-of-sample transfer:** All three multi-signal formulations: $S_{\text{comb}}^{\text{baseline}}$ (**4.87%**), $S_{\text{comb}}^{\text{calib}}$ (**4.86%**), and $S_{\text{gate}}$ (**3.50%**) successfully keep empirical selective risk strictly below 5% while automating **83.9%–90.0%** of the held-out questions. Adding CoT similarity, length stability, and hedging provides crucial protection against brittle vote consensus.
 * **Conservatism of the Safety Gate ($S_{\text{gate}}$):** Routing disagreements with the legacy label to humans caps maximum coverage at 92.5%, but yields the lowest AURC (**0.0168**) and drops held-out risk to **3.50%** at $\tau_{0.05}$ (and **0.57%** at $\tau_{0.01}$).
 
 ---

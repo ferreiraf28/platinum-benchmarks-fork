@@ -14,7 +14,7 @@
 ### 1.1 The Problem and the Opportunity
 The empirical evaluation of Large Language Models (LLMs) relies heavily on benchmarks designed to measure reasoning, comprehension, and factual verification capabilities. However, recent studies — prominently Vendrow et al. (2025) — have demonstrated that even the most established benchmarks in the community (such as GSM8K, SVAMP, DROP, and SQuAD2.0) contain substantial noise rates, including mislabeled targets, ambiguous statements, and poorly written problems. To demonstrate that frontier LLMs still fail on elementary tasks, the authors constructed the *Platinum Benchmarks*, applying a manual curation process to subsets of 15 popular benchmarks.
 
-The curation methodology adopted in the base paper rests on a conservative heuristic: **a question is inspected manually whenever at least one model in the evaluated pool makes an error** relative to the original target. While this procedure guarantees high purity in reviewed subsets, it imposes a critical bottleneck: **a lack of scalability**. Manually inspecting every isolated disagreement across datasets with tens or hundreds of thousands of instances is financially prohibitive and operationally unfeasible. Additionally, the process contains a theoretical blind spot: if a question is intrinsically ambiguous or contains a shared formulation error, but all models converge on the same incorrect answer, no divergence is generated and the flaw goes unnoticed in the original audit.
+The curation methodology adopted in the base paper rests on a conservative heuristic: **a question is inspected manually whenever at least one model in the evaluated pool makes an error** relative to the original target. While this procedure guarantees high purity in reviewed subsets, it imposes a critical bottleneck: **a lack of scalability**. Manually inspecting every isolated disagreement across datasets with tens or hundreds of thousands of instances is financially prohibitive and operationally unfeasible. *(Note: the orthogonal challenge of correlated unanimous errors where all models fail identically is outside the scope of this project and left as future work.)*
 
 ### 1.2 Proposed Solution
 We propose an approach grounded in the literature on **Selective Classification / Learning to Defer** to automate triage in LLM benchmark curation:
@@ -45,10 +45,11 @@ To discover these errors, the authors adopted the following procedure:
 $$\text{Human Review Triggered} \iff \exists m \in \mathcal{M} : \hat{y}_m \neq y_{\text{original}}$$
 Where $\mathcal{M}$ is the pool of evaluated models, $\hat{y}_m$ is the prediction of model $m$, and $y_{\text{original}}$ is the target from the legacy dataset.
 
-**Limitations Identified in the Base Paper:**
-1. **Scale Inefficiency:** Treating any single dissenting model as a trigger for human inspection creates a massive queue. In noisy datasets or heterogeneous model pools, a single weak model or formatting failure needlessly triggers an in-depth manual audit, even when 23 other models agree with sound reasoning.
+**Limitations Identified in the Base Paper (Targeted Scope):**
+1. **Scale Inefficiency:** Treating any single dissenting model as a trigger for human inspection creates a massive queue. In noisy datasets or heterogeneous model pools, a single weak model or formatting failure needlessly triggers an in-depth manual audit, even when 23 other models agree with sound reasoning. This scalability bottleneck is the primary limitation addressed in this project.
 2. **Absence of Available Audit Logs:** The public repository does not provide temporal logs, human effort annotations per example, or the exact list of instances that were rejected during initial triage prior to correction. Only the final curated version (`madrylab/platinum-bench-paper-version`) and caches with raw model outputs are made available.
-3. **Consensus Blind Spot (Correlated Errors):** If all models commit the same error induced by a systematic bias in pretraining data, the paper's heuristic considers the question valid and retains it in the benchmark without any review.
+
+*(Out-of-Scope / Future Work: Handling unanimous correlated model errors—where all models converge identically on a wrong or ambiguous reading—requires external verification beyond ensemble consensus signals and is left as future work, though observed cases are documented retrospectively in Step 5.)*
 
 ### 2.2 Theoretical Foundations in Literature
 The project anchors itself in three pillars of modern Machine Learning literature:
