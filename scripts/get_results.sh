@@ -1,4 +1,6 @@
 #!/bin/bash
+# Provenance: [ORIGINAL]
+# Upstream script to run live benchmark evaluation from MadryLab/platinum-benchmarks.
 
 python src/run_benchmark.py \
     --model-list \

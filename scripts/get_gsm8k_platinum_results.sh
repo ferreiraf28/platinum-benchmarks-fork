@@ -1,4 +1,6 @@
 #!/bin/bash
+# Provenance: [ORIGINAL]
+# Upstream script to evaluate models on GSM8K-Platinum from MadryLab/platinum-benchmarks.
 
 python src/run_gsm8k_platinum.py \
     --model-list \

@@ -1,1 +1,3 @@
-"""Source package for Selective Human Review and Post-Hoc Benchmark Auditing."""
+"""
+Source package for the Selective Auditor for LLM benchmark curation.
+"""

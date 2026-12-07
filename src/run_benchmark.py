@@ -1,4 +1,6 @@
-"""Evaluate models on Platinum Benchmarks
+"""
+Provenance: [ORIGINAL]
+Evaluate models on Platinum Benchmarks.
 
 Usage:
 python src/run_benchmark.py --model-list gpt-4o-mini

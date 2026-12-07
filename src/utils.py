@@ -1,11 +1,11 @@
 """
 Provenance: [ORIGINAL - MODIFIED]
 Modifications:
-- Added package import fallback (`try: from models ... except ImportError: from src.models ...`) to ensure compatibility when imported from workspace root or test runner.
+- Added package import fallback for `models` / `src.models`.
+- Guarded optional `tqdm` and `openai` imports so offline execution does not require API dependencies.
 
 Purpose:
-Core utilities from the original Platinum Benchmark repository, providing the base LLMCache,
-model evaluation loops, and answer parsing/checking helpers.
+Core utilities from the original Platinum Benchmarks repository (LLMCache, parsing, and answer checking).
 """
 
 import os
@@ -13,14 +13,21 @@ import pickle
 import re
 import time
 
-from tqdm import tqdm
+try:
+    from tqdm import tqdm
+except ImportError:
+    def tqdm(iterable, *args, **kwargs):
+        return iterable
 
 try:
     from models import ModelInferenceEngine, ModelEngineFactory
 except ImportError:
     from src.models import ModelInferenceEngine, ModelEngineFactory
 
-import openai
+try:
+    import openai
+except ImportError:
+    openai = None
 
 class LLMCache:
     def __init__(self, cache_file='llm_cache.pkl'):

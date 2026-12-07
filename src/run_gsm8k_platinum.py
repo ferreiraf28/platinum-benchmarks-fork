@@ -1,6 +1,6 @@
-"""Evaluate models on GSM8K-Platinum.
-
-This code was adapted from `run_benchmark.py`
+"""
+Provenance: [ORIGINAL]
+Evaluate models on GSM8K-Platinum (adapted from run_benchmark.py).
 
 Usage:
 python src/run_gsm8k_platinum.py --model-list gpt-4o-mini

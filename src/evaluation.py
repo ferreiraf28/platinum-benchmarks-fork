@@ -2,25 +2,15 @@
 Provenance: [FORK NEW]
 
 Purpose:
-Step 4 Layer-1 evaluation of the Selective Auditor. Splits the per-question table
-(scripts/export_eval_table.py) into a frozen 50/50 Dev/Eval partition, fits S_comb_calib
-and calibrates operating thresholds on Dev only, and measures coverage, selective risk,
-risk-coverage curves and AURC on the untouched Eval split. Produces Table 1
-(outputs/tables/table1_selective_performance.csv) and the RC figure
-(outputs/figures/rc_curves_core.png).
+Core calibration and selective-risk evaluation pipeline (Step 4).
+Splits the Core Suite into a 50/50 stratified Dev/Eval partition, trains the logistic
+calibrator and 5-fold out-of-fold thresholds on Dev only, and evaluates coverage,
+selective risk, Risk-Coverage curves, and AURC on the untouched Eval split.
 
-Hermetic separation:
-- Scores are computed by `compute_scores`, which only receives BLIND_COLUMNS plus the
-  legacy label (allowed for S_gate). It raises if any `label_*` column is passed.
-- `label_*` columns are read only by `build_error_labels`, i.e. by the evaluation layer.
-
-Error definitions (selected with --error-def):
-- 'curation' (default): population = all questions; e(x) = 1 if the question was rejected
-  by the paper's human review OR the majority answer differs from the platinum target.
-  Rationale: an auto-accepted question is a curation failure if it needed a human,
-  whether because its consensus label is wrong or because the question itself is flawed.
-- 'label': population = non-rejected questions; e(x) = 1 iff y_maj != platinum_target
-  (the original Step 4 definition; degenerate on the core suite: 3 errors in 756).
+Blind separation:
+- `compute_scores` accepts only observable signals (plus `legacy_target` for `S_gate`)
+  and raises a ValueError if any `label_*` ground-truth column is passed.
+- `build_error_labels` reads `label_*` columns strictly for evaluation.
 
 Usage:
     python3 src/evaluation.py --datasets gsm8k svamp drop --split_seed 42

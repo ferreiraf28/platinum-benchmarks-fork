@@ -1,4 +1,6 @@
-"""Evaluate models on Platinum Benchmarks
+"""
+Provenance: [ORIGINAL]
+Evaluate vision models on Platinum Benchmarks.
 
 Usage:
 python src/run_vision_benchmark.py --model-list gpt-4o-mini --coco-path PATH

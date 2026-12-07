@@ -1,3 +1,6 @@
+> [!NOTE]
+> This is the original `README.md` from [`MadryLab/platinum-benchmarks`](https://github.com/MadryLab/platinum-benchmarks) preserved before our fork's modifications. For documentation and execution instructions for our TAAC project, see the main [`README.md`](../README.md).
+
 # Platinum Benchmarks
 
 [**🏆 Leaderboard**](http://platinum-bench.csail.mit.edu/) &nbsp;|&nbsp; [**📖 Paper**](https://arxiv.org/abs/2502.03461) &nbsp;|&nbsp; [**🤗 Dataset**](https://huggingface.co/datasets/madrylab/platinum-bench) &nbsp;|&nbsp; [**🤗 GSM8K-Platinum**](https://huggingface.co/datasets/madrylab/gsm8k-platinum)

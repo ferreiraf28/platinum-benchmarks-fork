@@ -1,30 +1,17 @@
-# Selective Human Review for Scalable Platinum Benchmark Curation
+# Selective Auditor for LLM Benchmark Curation
 
-This repository is a fork of the official **Platinum Benchmarks** codebase (*Do Large Language Model Benchmarks Test Reliability?*, Vendrow et al., 2025, [`arXiv:2502.03461`](https://arxiv.org/abs/2502.03461)), developed by **Group 8 (Catarina Marques, Diana Dória, Francisco Ferreira)** for **Advanced Topics in Machine Learning (TAAC / M.IA009)** — MSc in Artificial Intelligence, University of Porto.
+**Authors:** Group 8 (Catarina Marques, Diana Dória, Francisco Ferreira)  
+**Course:** Advanced Topics in Machine Learning (TAAC / M.IA009), MSc in Artificial Intelligence, University of Porto  
+**Repository:** [github.com/ferreiraf28/platinum-benchmarks-fork](https://github.com/ferreiraf28/platinum-benchmarks-fork) (fork of [MadryLab/platinum-benchmarks](https://github.com/MadryLab/platinum-benchmarks), Vendrow et al., 2025, [arXiv:2502.03461](https://arxiv.org/abs/2502.03461))
 
-> [!NOTE]
-> **100% Offline Execution — No LLM API Keys Required**  
-> You do **not** need OpenAI, Anthropic, Google, or any other API keys to run this project. All 24-model ensemble responses are stored locally in `./cache/`, and the main deliverable ([`notebook.ipynb`](notebook.ipynb)) runs completely offline.
-
----
-
-## 1. Project Overview
-
-Vendrow et al. (2025) manually curated LLM benchmarks to remove label errors and ambiguous questions, but their triage rule flags an item for human review whenever **even 1 out of 24 models** disagrees with the original dataset label (`legacy_target`). This strict all-or-nothing rule forces extensive manual inspection even when the ensemble majority is already valid.
-
-We propose an automated **5-signal Selective Auditor** (`M`, `V`, `Sim`, `LS`, `Hed`) calibrated at a $\le 5\%$ selective risk target on a Core Development split and evaluated zero-shot across 14 text benchmarks:
-
-- **`S_gate` (Safety-Gated Auditor):** Used when cleaning existing benchmarks with `legacy_target` labels; defers any item where the ensemble majority disagrees with `legacy_target` so no factual benchmark answer is changed without human approval.
-- **`S_comb_calib` (Blind Auditor):** Used when curating unlabeled benchmarks with no `legacy_target`, relying purely on the 5 ensemble behavior signals.
-
-Full empirical results, visualizations, and analyses are presented in [`notebook.ipynb`](notebook.ipynb) and [`docs/report.md`](docs/report.md).
+The full problem statement, methodology, results, and conclusions are presented in [`notebook.ipynb`](notebook.ipynb).
 
 ---
 
-## 2. How to Run the Notebook
+## How to Run
 
-### Step 1 — Create a Python Environment & Install Dependencies
-Python 3.10+ is recommended. From the repository root:
+### 1. Create a Virtual Environment and Install Dependencies
+Python 3.9+ is recommended. From the repository root:
 
 **Windows (PowerShell):**
 ```powershell
@@ -40,34 +27,40 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Step 2 — Execute `notebook.ipynb`
-- **Interactive (Jupyter / VS Code):**
-  Open [`notebook.ipynb`](notebook.ipynb) in VS Code or run:
-  ```bash
-  jupyter notebook notebook.ipynb
-  ```
-  Select the `.venv` Python kernel and click **Run All**.
-- **Headless (CLI):**
+### 2. Run the Notebook
+- **VS Code / Jupyter:** Open [`notebook.ipynb`](notebook.ipynb), select the `.venv` Python kernel, and click **Run All** (or run `jupyter notebook notebook.ipynb`).
+- **Command Line:**
   ```bash
   jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=180 --inplace notebook.ipynb
   ```
 
-> **Note:** On the first run, `datasets.load_dataset(...)` may download/cache benchmark question metadata from HuggingFace if not already cached locally; all 24-model LLM inference outputs are read directly from `./cache/`.
+### 3. Run Unit Tests
+```bash
+pytest
+```
 
 ---
 
-## 3. Repository Structure
+## Offline Execution and Data Notes
 
-- [`notebook.ipynb`](notebook.ipynb) — **Main deliverable:** full end-to-end narrative, tables, and visualizations (Steps 1–6).
-- `src/` — Core implementation (`offline_loader.py`, `signals.py`, `auditor.py`, `evaluation.py`, `queue_analysis.py`, `cross_benchmark.py`, `inventory.py`, `utils.py`).
-- `scripts/` — Data export and step validation scripts (`export_eval_table.py`, `verify_step2_signals.py`, `verify_step3_auditor.py`).
-- `tests/` — Unit tests covering the core pipeline (run with `pytest`).
-- `cache/` — Local 24-model LLM inference caches (no API calls needed).
-- `outputs/` — Exported tables (`outputs/tables/`) and figures (`outputs/figures/`).
-- `docs/` — Supporting documentation:
-  - [`docs/report.md`](docs/report.md) — Empirical findings and analysis across Steps 1–6.
-  - [`docs/project_proposal.md`](docs/project_proposal.md) — Research proposal and methodology.
-  - [`docs/project_guide.md`](docs/project_guide.md) — Implementation playbook and checklist.
-  - [`docs/pitch.md`](docs/pitch.md) — Executive summary.
-  - [`docs/paper.pdf`](docs/paper.pdf) & [`docs/PracticalAssignment_TAAC.pdf`](docs/PracticalAssignment_TAAC.pdf) — Original paper and course assignment specification.
-  - [`ORIGINAL_PAPER_README.md`](ORIGINAL_PAPER_README.md) — Upstream Platinum Benchmarks README.
+- **No API keys or internet required:** `notebook.ipynb` runs offline (`HF_DATASETS_OFFLINE=1`). All ML steps (Dev/Eval split, logistic regression, 5-fold threshold calibration, queue triage, and 14-benchmark out-of-sample evaluation) run live on top of the pre-extracted feature tables in `outputs/tables/`.
+- **Why feature tables are pre-extracted:** The original `./cache/*.pkl` files store raw LLM responses keyed by prompt text, without structured question/target columns. [`scripts/export_eval_table.py`](scripts/export_eval_table.py) joined `./cache/*.pkl` with `madrylab/platinum-bench-paper-version` on Hugging Face once to extract the 5 signals into `outputs/tables/`. [`outputs/tables/sample_questions.json`](outputs/tables/sample_questions.json) stores the 6 example question texts shown in the notebook so no Hugging Face download is needed.
+- **Submission `.zip` vs. GitHub clone:**
+  - The submission `.zip` includes both `outputs/tables/` and `./cache/`, so `notebook.ipynb` and `pytest` run immediately offline.
+  - On a fresh clone from [GitHub](https://github.com/ferreiraf28/platinum-benchmarks-fork), `./cache/` (95 MB) is gitignored. Run `bash scripts/download_paper_cache.sh` first so Step 1 cache checks and `tests/test_offline_loader.py` can read `./cache/`.
+
+---
+
+## Repository Structure
+
+- [`notebook.ipynb`](notebook.ipynb): Main deliverable with full analysis, tables, and plots.
+- `src/`: Core modules (`offline_loader.py`, `signals.py`, `auditor.py`, `evaluation.py`, `queue_analysis.py`, `cross_benchmark.py`, `inventory.py`, `inspect_cache.py`, `utils.py`, and original upstream scripts).
+- `scripts/`: Cache download, feature export, validation scripts, and upstream benchmark runners.
+- `tests/`: Unit tests covering the pipeline (`pytest`).
+- `cache/`: Local 24-model LLM response caches (`.pkl`, gitignored on GitHub).
+- `outputs/tables/`: Pre-extracted feature tables and reference outputs used by the notebook and tests.
+- `docs/`: Upstream reference files:
+  - [`docs/paper.pdf`](docs/paper.pdf): Vendrow et al. (2025).
+  - [`docs/outdated_original_paper_readme.md`](docs/outdated_original_paper_readme.md): Original upstream `README.md` before this fork.
+
+**Fork Provenance:** As a fork of [MadryLab/platinum-benchmarks](https://github.com/MadryLab/platinum-benchmarks), this repository keeps original upstream files unchanged (`LICENSE`, `sources.bib`, `CHANGELOG.md`, `.env_example`, `docs/outdated_original_paper_readme.md`, `src/models.py`, `src/run_*.py`, `scripts/get_*.sh`) and adapts others for offline use (`src/utils.py`, `scripts/download_paper_cache.sh`). Every file in `src/` and `scripts/` labels its provenance (`[ORIGINAL]`, `[ORIGINAL - MODIFIED]`, or `[FORK NEW]`) at the top.

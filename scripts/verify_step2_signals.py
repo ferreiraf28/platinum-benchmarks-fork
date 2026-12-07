@@ -2,10 +2,8 @@
 Provenance: [FORK NEW]
 
 Purpose:
-Validation script for Step 2 of the implementation playbook.
-Computes and inspects the empirical distribution of the 5 uncertainty signals
-(M, V, Sim, LS, Hed) on real benchmark examples from the local cache without
-peeking at ground-truth targets. Generates summary statistics and correlations.
+Extracts and inspects the 5 uncertainty signals (M, V, Sim, LS, Hed) on a balanced
+Core sample (N=300) from the local cache, exporting summary tables and correlations.
 """
 
 import os

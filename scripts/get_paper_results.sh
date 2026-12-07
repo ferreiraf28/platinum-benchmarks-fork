@@ -1,4 +1,6 @@
 #!/bin/bash
+# Provenance: [ORIGINAL]
+# Upstream script to reproduce paper results from MadryLab/platinum-benchmarks.
 
 python src/run_benchmark.py \
     --paper-version \

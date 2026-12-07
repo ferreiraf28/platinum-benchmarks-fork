@@ -2,20 +2,10 @@
 Provenance: [FORK NEW]
 
 Purpose:
-Step 5 Layer-2 evaluation. Reconstructs the paper's human-review queue, applies the
-auditor calibrated in Step 4 (frozen weights and thresholds, Dev-only) to the queued
-questions of the Eval split, and reports how much of that queue could be removed and at
-what risk, broken down by vote margin (Table 2), plus a qualitative error taxonomy (Table 3).
-
-Paper queue definition (decision, Step 5):
-- A question entered the paper's manual review iff at least one model disagreed with the
-  ORIGINAL (legacy) label. The released `cleaning_status` records exactly this outcome:
-  `consensus` = never reviewed; `verified` / `revised` / `rejected` = reviewed.
-- We therefore use paper_flagged(x) = (cleaning_status != "consensus"). This is the queue
-  humans actually processed, not an approximation.
-- The guide's formula (exists m: y_m != platinum_target) under-counts DROP by 130 questions:
-  after revision, the platinum target was expanded to accept the models' answers
-  (e.g. '25 yards'), so those reviewed questions no longer look disputed.
+Review-queue triage and error diagnosis on Core Eval (Step 5).
+Reconstructs Vendrow et al.'s flagged human-review queue (`cleaning_status != 'consensus'`),
+applies the frozen Step 4 auditor to Eval items, breaks down accepted-queue error by vote
+margin, and provides curated case studies for qualitative error analysis.
 
 Usage:
     python3 src/queue_analysis.py --datasets gsm8k svamp drop

@@ -2,15 +2,8 @@
 Provenance: [FORK NEW]
 
 Purpose:
-Validation script for Step 3 of the implementation playbook.
-Audits the Selective Auditor Engine (SelectiveAuditor and SafetyGateAuditor)
-across real benchmark signals from the Core Development Suite.
-Verifies decision behavior across thresholds tau in [0.70, 0.95] and modes:
-- Majority Baseline (S_maj)
-- Entropy Baseline (S_ent)
-- Transparent Linear Composite (S_comb_baseline)
-- Calibrated Logistic Composite (S_comb_calib)
-- Safety Gate Variant (S_gate)
+Audits the SelectiveAuditor and SafetyGateAuditor decision rules across thresholds
+tau in [0.70, 0.95] on the Step 2 Core sample (N=300) and exports summary acceptance rates.
 """
 
 import os

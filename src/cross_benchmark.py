@@ -2,22 +2,10 @@
 Provenance: [FORK NEW]
 
 Purpose:
-Step 6: Cross-Benchmark Generalization of the Post-Hoc Selective Auditor.
-Evaluates out-of-distribution zero-shot transfer of the calibrated auditor
-(weights and thresholds frozen from Step 4 dev split) across all 11 held-out
-textual benchmarks (and aggregated across all 14 benchmarks).
-
-Evaluates:
-- Layer 1 Selective Performance: Coverage and Selective Risk at frozen tau_0.05 and tau_0.01,
-  Risk @ C=75%, AURC, and RC Curves per benchmark and domain.
-- Layer 2 Review Queue Reduction: Reduction percentage and risk inside the paper queue
-  (questions where cleaning_status != 'consensus').
-
-Exports:
-- outputs/tables/table4_cross_benchmark_generalization.csv
-- outputs/tables/table5_cross_benchmark_queue.csv
-- outputs/tables/table6_paper_head_to_head.csv
-- outputs/figures/rc_curves_cross_benchmark.png
+Cross-benchmark generalization analysis for the Selective Auditor (Step 6).
+Evaluates zero-shot transfer of the frozen Core-Dev weights and thresholds across
+unseen benchmarks and cognitive domains, including selective risk, coverage, AURC,
+and head-to-head workload comparisons against Vendrow et al. (2025).
 
 Usage:
     python3 src/cross_benchmark.py

@@ -1,3 +1,8 @@
+"""
+Provenance: [ORIGINAL]
+Model inference engines from the upstream Platinum Benchmarks repository.
+"""
+
 import os
 import base64
 from dataclasses import dataclass, field
